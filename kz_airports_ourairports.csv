@@ -1,0 +1,13 @@
+iata_code,ident,name,municipality,latitude_deg,longitude_deg,type
+AKX,UATT,Aktobe International Airport,Aktobe,50.248116,57.204144,large_airport
+ALA,UAAA,Almaty International Airport,Almaty,43.354267,77.042828,large_airport
+CIT,UAII,Shymkent International Airport,Shymkent,42.365021,69.47564,large_airport
+GUW,UATG,Atyrau International Airport,Atyrau,47.121318,51.820343,large_airport
+HSA,UAIT,Hazrat Sultan International Airport,Turkıstan,43.311087,68.550352,large_airport
+KGF,UAKK,Sary-Arka Airport,Karaganda,49.670799,73.334396,large_airport
+KZO,UAOO,Korkyt Ata International Airport,Kyzylorda,44.706902,65.592499,large_airport
+NQZ,UACC,Nursultan Nazarbayev International Airport,Astana,51.027035,71.467094,large_airport
+PWQ,UASP,Pavlodar International Airport,Pavlodar,52.194982,77.073088,large_airport
+SCO,UATE,Aktau International Airport,Aktau,43.860093,51.09086,large_airport
+UKK,UASK,Oskemen International Airport,Ust-Kamenogorsk (Oskemen),50.035033,82.496057,large_airport
+URA,UARR,Manshuk Mametova International Airport,Uralsk,51.151976,51.543652,large_airport

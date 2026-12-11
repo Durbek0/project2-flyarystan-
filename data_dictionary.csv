@@ -1,0 +1,51 @@
+file,column,meaning,type,unit,allowed_range_or_categories,observed_range,missing_value_code
+data_clean.csv,flight_id,Unique ID of the flight record (raw record_id),integer (ID),–,unique positive integer,1 to 5792,never missing
+data_clean.csv,flight_date,"Operating day of the aircraft (local time, UTC+5)",date,YYYY-MM-DD,2026-01-01 to 2026-08-31,2026-01-01 to 2026-08-31,never missing
+data_clean.csv,month,Month number of flight_date,integer,month,1 to 8,1 to 8,never missing
+data_clean.csv,weekday,Day of the week,categorical,–,Monday … Sunday,Friday / Monday / Saturday / Sunday / Thursday / Tuesday / Wednesday,never missing
+data_clean.csv,flight_no,"Flight number (synthetic numbers, one per direction of a route)",categorical,–,FS7001 to FS7034,"34 values, e.g. FS7001, FS7002, FS7003",never missing
+data_clean.csv,aircraft_id,Anonymised aircraft (no real registrations),categorical,–,"AC01, AC02, AC03, AC04",AC01 / AC02 / AC03 / AC04,never missing
+data_clean.csv,aircraft_type,Aircraft model,categorical,–,"A320neo, A320ceo",A320ceo / A320neo,never missing
+data_clean.csv,seats,Seats on board (type standard),integer,seats,180 (A320ceo) or 188 (A320neo),180 to 188,never missing
+data_clean.csv,base,Home base of the aircraft,categorical,IATA code,"ALA (Almaty), NQZ (Astana)",ALA / NQZ,never missing
+data_clean.csv,origin,Departure airport,categorical,IATA code,12 Kazakh airports in reference file,"12 values, e.g. AKX, ALA, CIT",never missing
+data_clean.csv,destination,Arrival airport,categorical,IATA code,12 Kazakh airports in reference file,"12 values, e.g. AKX, ALA, CIT",never missing
+data_clean.csv,route,origin-destination,categorical,–,e.g. ALA-NQZ (34 directed routes),"34 values, e.g. AKX-ALA, AKX-NQZ, ALA-AKX",never missing
+data_clean.csv,distance_km,Great-circle distance from real airport coordinates (OurAirports),integer,km,"500 to 2,500",626 to 2097,never missing
+data_clean.csv,leg_of_day,Position of the flight in the aircraft's day (1 = first),integer,leg,1 to 8,1 to 8,never missing
+data_clean.csv,sched_dep,Scheduled departure,datetime,local time,"within flight_date, 06:00–23:55",2026-01-01 06:15 to 2026-08-31 20:05,never missing
+data_clean.csv,sched_arr,Scheduled arrival,datetime,local time,"after sched_dep, before 23:55",2026-01-01 07:55 to 2026-08-31 21:25,never missing
+data_clean.csv,sched_block_min,Scheduled block time (gate to gate),integer,minutes,50 to 240,70 to 180,never missing
+data_clean.csv,actual_dep,Actual departure (off-block),datetime,local time,sched_dep −30 min to +10 h,2026-01-01 06:15 to 2026-08-31 20:33,blank = cancelled flight
+data_clean.csv,actual_arr,Actual arrival (on-block),datetime,local time,after actual_dep,2026-01-01 07:49 to 2026-08-31 21:36,blank = cancelled flight
+data_clean.csv,dep_imputed,True if actual_dep was missing in raw and was imputed (cleaning step C7b),boolean,–,True / False,True / False,never missing
+data_clean.csv,status,Flight status,categorical,–,"OPERATED, CANCELLED",CANCELLED / OPERATED,never missing
+data_clean.csv,dep_delay_min,TARGET (Pair 1). Departure delay = actual_dep − sched_dep; negative = early,numeric,minutes,−30 to 600,-14 to 413,blank = cancelled flight
+data_clean.csv,arr_delay_min,Arrival delay = actual_arr − sched_arr,numeric,minutes,−60 to 600,-25 to 406,blank = cancelled flight
+data_clean.csv,delayed_15,"TARGET (Pair 2). 1 = departed more than 15 min late (OTP definition), 0 = on time",binary,0/1,0 or 1,0 to 1,blank = cancelled flight
+data_clean.csv,delay_code,Main reason for a delay of more than 5 min. REACTIONARY = late inbound aircraft,categorical,–,"REACTIONARY, ATC_AIRPORT, PASSENGER, WEATHER, TECHNICAL, GROUND_HANDLING, CREW",ATC_AIRPORT / CREW / GROUND_HANDLING / PASSENGER / REACTIONARY / TECHNICAL / WEATHER,"blank = left ≤5 min late, or cancelled"
+data_clean.csv,sched_ground_min,Planned turnaround: sched_dep − scheduled arrival of the inbound (previous operated) leg,numeric,minutes,≥ 30,30 to 400,"blank = first leg of the day, or cancelled"
+data_clean.csv,turnaround_group,GROUP (Pair 2). Planned turnaround class,categorical,–,first of day / tight (<=35 min) / buffered (>=40 min),buffered (>=40 min) / first of day / tight (<=35 min),blank = cancelled flight
+data_clean.csv,inbound_arr_delay_min,Arrival delay of the inbound (previous operated) leg of the same aircraft,numeric,minutes,−60 to 600,-25 to 406,"blank = first leg of the day, or cancelled"
+data_clean.csv,inbound_status,GROUP (Pair 1). Was the inbound aircraft late?,categorical,–,first of day / late (>15 min) / on time (<=15 min),first of day / late (>15 min) / on time (<=15 min),blank = cancelled flight
+data_clean.csv,snow_at_origin,Snow day at the departure airport (simulated from real snowy-day normals),boolean,–,True / False,True / False,never missing
+data_clean.csv,passengers,Passengers on board,integer,passengers,0 to seats,85 to 187,blank = unknown (raw −1 or impossible value) or cancelled
+data_clean.csv,load_factor,passengers / seats,numeric,share,0 to 1,0.472 to 0.995,blank when passengers is blank
+data_clean.csv,dep_hour,Hour of scheduled departure,integer,hour,0 to 23,6 to 22,never missing
+data_raw.csv,record_id,Row ID in the export (repeats on duplicated rows),integer,–,1 to N,,never missing
+data_raw.csv,flight_date,Operating day; mixed formats YYYY-MM-DD / DD.MM.YYYY / YYYY/MM/DD,text→date,date,Jan–Aug 2026,,never missing
+data_raw.csv,flight_no,Flight number (synthetic),text,–,FS70xx,,never missing
+data_raw.csv,aircraft_id,Anonymised aircraft,text,–,AC01–AC04,,never missing
+data_raw.csv,aircraft_type,"Aircraft model, 8 spellings",text,–,"A320-200N, A320neo, A320N, a320-200n, A320-200, A320ceo, A320, a320-200",,never missing
+data_raw.csv,seats,Seats on board,integer,seats,180 / 188,,never missing
+data_raw.csv,origin,"Departure airport as IATA code, Russian or English city name",text,–,12 airports,,never missing
+data_raw.csv,destination,"Arrival airport, same formats as origin",text,–,12 airports,,never missing
+data_raw.csv,sched_dep,Scheduled departure,text→datetime,YYYY-MM-DD HH:MM,local time,,never missing
+data_raw.csv,sched_arr,Scheduled arrival,text→datetime,YYYY-MM-DD HH:MM,local time,,never missing
+data_raw.csv,sched_block,Scheduled block time: minutes ('95') or hours ('1h35'),text→integer,minutes / h:mm,50–240 min,,never missing
+data_raw.csv,actual_dep,"Actual departure; some missing, some typed one day early",text→datetime,YYYY-MM-DD HH:MM,local time,,blank = cancelled or not recorded
+data_raw.csv,actual_arr,Actual arrival,text→datetime,YYYY-MM-DD HH:MM,local time,,blank = cancelled
+data_raw.csv,status,Status in English/Russian/codes,text,–,"OPERATED, operated, Operated, Выполнен, CANCELLED, cancelled, cnl, Отменён",,never missing
+data_raw.csv,delay_code,Main delay reason for delays >5 min,text,–,7 codes (see clean),,blank = no delay >5 min / cancelled
+data_raw.csv,passengers,Passengers on board,numeric,passengers,0–seats,,−1 = missing code; blank = cancelled; >seats = entry error
+data_raw.csv,snow_at_origin,Snow day at origin,text,–,"Y, N, yes, no, да, нет",,never missing

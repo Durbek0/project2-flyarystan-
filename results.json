@@ -1,0 +1,237 @@
+{
+  "rows_raw": 5879,
+  "rows_clean": 5792,
+  "cols_clean": 33,
+  "operated": 5748,
+  "cancelled": 44,
+  "cleaning_log": [
+    [
+      "C1 exact duplicates removed",
+      87,
+      ""
+    ],
+    [
+      "C2 dates converted from non-ISO formats",
+      592,
+      "all agree with sched_dep"
+    ],
+    [
+      "C3 city names mapped to IATA codes",
+      481,
+      "all codes found in OurAirports"
+    ],
+    [
+      "C4 aircraft type spellings unified",
+      1188,
+      "A320neo=188 seats, A320ceo=180"
+    ],
+    [
+      "C5 status labels unified",
+      592,
+      ""
+    ],
+    [
+      "C6 block time converted from h:mm to minutes",
+      170,
+      "matches sched_arr - sched_dep"
+    ],
+    [
+      "C7a actual_dep moved +1 day (typing error)",
+      10,
+      "delay was about -1,440 min"
+    ],
+    [
+      "C7b actual_dep imputed from actual_arr",
+      26,
+      "median block deviation = -5 min"
+    ],
+    [
+      "C8 passengers -1 code -> missing",
+      125,
+      ""
+    ],
+    [
+      "C8 passengers above seat count -> missing",
+      12,
+      "physically impossible"
+    ],
+    [
+      "C9 snow flag unified to True/False",
+      153,
+      ""
+    ],
+    [
+      "C11 long delays checked (kept)",
+      294,
+      "real-type events; robustness test without them"
+    ]
+  ],
+  "otp_check": [
+    [
+      "Jan-Aug 2026",
+      0.81,
+      0.811
+    ],
+    [
+      "Jun-Aug 2026",
+      0.84,
+      0.841
+    ],
+    [
+      "Jun-Jul 2026",
+      0.83,
+      0.83
+    ]
+  ],
+  "otp_by_leg": [
+    [
+      1.0,
+      969.0,
+      0.893,
+      4.252
+    ],
+    [
+      2.0,
+      969.0,
+      0.84,
+      7.471
+    ],
+    [
+      3.0,
+      962.0,
+      0.796,
+      9.2
+    ],
+    [
+      4.0,
+      962.0,
+      0.792,
+      10.623
+    ],
+    [
+      5.0,
+      859.0,
+      0.78,
+      11.254
+    ],
+    [
+      6.0,
+      859.0,
+      0.764,
+      12.537
+    ],
+    [
+      7.0,
+      84.0,
+      0.774,
+      10.75
+    ],
+    [
+      8.0,
+      84.0,
+      0.762,
+      11.69
+    ]
+  ],
+  "delay_minutes_share": {
+    "GROUND_HANDLING": 2.5,
+    "PASSENGER": 4.5,
+    "CREW": 5.8,
+    "ATC_AIRPORT": 9.9,
+    "WEATHER": 10.1,
+    "TECHNICAL": 20.9,
+    "REACTIONARY": 46.3
+  },
+  "external_share_primary_15": 0.633,
+  "external_share_primary": 0.703,
+  "h1": {
+    "n_late": 688,
+    "n_ontime": 4088,
+    "mean_late": 40.27906976744186,
+    "mean_ontime": 5.117172211350294,
+    "median_late": 27.0,
+    "median_ontime": 0.0,
+    "diff": 35.16189755609157,
+    "ci_low": 31.43033883644013,
+    "ci_high": 38.893456275743006,
+    "t": 18.49959369002848,
+    "df": 718.6184961370146,
+    "p": 8.675046110458125e-63,
+    "hedges_g": 1.3989896052880393,
+    "mw_U": 2491189.0,
+    "mw_p": 1.5613671337335338e-231,
+    "rank_biserial": 0.7714844638874983,
+    "t_trim": 28.284368737126687,
+    "p_trim": 2.251012810442876e-110,
+    "decision": "H0 rejected",
+    "share_delayed_late": 0.7063953488372093,
+    "share_delayed_ontime": 0.12133072407045009
+  },
+  "h2": {
+    "n_tight": 2628,
+    "n_buffered": 2148,
+    "share_tight": 0.2313546423135464,
+    "share_buffered": 0.17411545623836128,
+    "rd": 0.05723918607518513,
+    "rd_low": 0.034498712603349566,
+    "rd_high": 0.0799796595470207,
+    "chi2": 23.708388807714964,
+    "dof": 1,
+    "p": 1.120928730264612e-06,
+    "chi2_yates": 23.359244114942193,
+    "p_yates": 1.3439607306698434e-06,
+    "cramers_v": 0.07045614244560604,
+    "odds_ratio": 1.4276910043945572,
+    "decision": "H0 rejected",
+    "min_expected": 441.6532663316583
+  },
+  "h2_by_inbound": {
+    "tight (<=35 min)": {
+      "late (>15 min)": 82.9,
+      "on time (<=15 min)": 12.8
+    },
+    "buffered (>=40 min)": {
+      "late (>15 min)": 54.8,
+      "on time (<=15 min)": 11.3
+    }
+  },
+  "logit": [
+    [
+      "inbound_late",
+      18.2895,
+      15.0388,
+      22.2428,
+      0.0
+    ],
+    [
+      "tight",
+      1.5939,
+      1.3448,
+      1.889,
+      0.0
+    ],
+    [
+      "snow",
+      2.7657,
+      2.1504,
+      3.557,
+      0.0
+    ]
+  ],
+  "whatif": {
+    "baseline": {
+      "otp": 0.8112386917188588,
+      "mean_delay": 9.177105080027836,
+      "reactionary": 646,
+      "legs_flown": 5748,
+      "day_hours": 13.704218106995885
+    },
+    "scenario": {
+      "otp": 0.8236130867709816,
+      "mean_delay": 8.823079658605975,
+      "reactionary": 462,
+      "legs_flown": 5624,
+      "day_hours": 13.764489026063101
+    }
+  }
+}

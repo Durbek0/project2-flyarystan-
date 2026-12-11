@@ -1,0 +1,13 @@
+step,rows affected,check
+C1 exact duplicates removed,87,
+C2 dates converted from non-ISO formats,592,all agree with sched_dep
+C3 city names mapped to IATA codes,481,all codes found in OurAirports
+C4 aircraft type spellings unified,1188,"A320neo=188 seats, A320ceo=180"
+C5 status labels unified,592,
+C6 block time converted from h:mm to minutes,170,matches sched_arr - sched_dep
+C7a actual_dep moved +1 day (typing error),10,"delay was about -1,440 min"
+C7b actual_dep imputed from actual_arr,26,median block deviation = -5 min
+C8 passengers -1 code -> missing,125,
+C8 passengers above seat count -> missing,12,physically impossible
+C9 snow flag unified to True/False,153,
+C11 long delays checked (kept),294,real-type events; robustness test without them
